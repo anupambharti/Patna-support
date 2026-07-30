@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Help, troubleshooting, and contact information for Patna: City Guide on iPhone and iPad.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Support — Patna: City Guide">
+  <meta property="og:description" content="Quick answers, troubleshooting, and support for Patna: City Guide.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary">
+  <title>Support — Patna: City Guide</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --terracotta: #b83c24;
+      --terracotta-deep: #8c2d1c;
+      --indigo: #1f3457;
+      --leaf: #386b4a;
+      --mustard: #df8a19;
+      --paper: #fffaf0;
+      --surface: #fffdf8;
+      --cream: #f8edd7;
+      --ink: #211a17;
+      --muted: #6b615b;
+      --line: rgba(31, 52, 87, 0.14);
+      --shadow: 0 18px 45px rgba(71, 45, 29, 0.10);
+      --focus: #246fbe;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 280px;
+      margin: 0;
+      background:
+        radial-gradient(circle at 96% 3%, rgba(223, 138, 25, 0.13), transparent 28rem),
+        radial-gradient(circle at 2% 40%, rgba(56, 107, 74, 0.08), transparent 30rem),
+        var(--paper);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--terracotta-deep);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2.5px;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      border-radius: 6px;
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 750;
+      transform: translateY(-180%);
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 40px, 1080px);
+      min-height: 68px;
+      margin-inline: auto;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--terracotta);
+      box-shadow: inset 0 -3px 0 rgba(84, 22, 12, 0.18);
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    main {
+      width: min(100% - 40px, 880px);
+      margin-inline: auto;
+      padding: 78px 0 92px;
+    }
+
+    .hero {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--terracotta-deep);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 12px 0 20px;
+      font-size: clamp(2.7rem, 8vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .lede {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+      line-height: 1.55;
+    }
+
+    .madhubani-rule {
+      width: min(330px, 76vw);
+      height: 18px;
+      margin: 38px 0 44px;
+      background:
+        radial-gradient(circle, var(--mustard) 0 2px, transparent 2.5px) 15px 7px / 30px 18px repeat-x,
+        linear-gradient(45deg, transparent 41%, var(--terracotta) 42% 47%, transparent 48%) 0 0 / 30px 16px repeat-x,
+        linear-gradient(-45deg, transparent 41%, var(--terracotta) 42% 47%, transparent 48%) 15px 0 / 30px 16px repeat-x;
+      opacity: 0.82;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin: 0 0 66px;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 60, 36, 0.20);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 96% 5%, rgba(223, 138, 25, 0.24), transparent 12rem),
+        var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .contact-card p {
+      max-width: 530px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border-radius: 15px;
+      background: var(--terracotta);
+      box-shadow: 0 8px 18px rgba(139, 45, 28, 0.20);
+      color: #fff;
+      font-weight: 850;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--terracotta-deep);
+    }
+
+    section + section {
+      margin-top: 70px;
+    }
+
+    section > h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: support-step;
+    }
+
+    .steps li {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: var(--surface);
+      box-shadow: 0 7px 22px rgba(71, 45, 29, 0.05);
+      color: var(--muted);
+      counter-increment: support-step;
+    }
+
+    .steps li::before {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 14px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #fff;
+      content: counter(support-step);
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .steps strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .faq-list {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+      position: relative;
+      min-height: 62px;
+      padding: 19px 48px 19px 0;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1.4;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      position: absolute;
+      top: 18px;
+      right: 4px;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--terracotta-deep);
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p,
+    details ol {
+      max-width: 720px;
+      margin: -2px 0 22px;
+      color: var(--muted);
+    }
+
+    details ol {
+      padding-left: 1.4rem;
+    }
+
+    details li + li {
+      margin-top: 6px;
+    }
+
+    .report-box {
+      padding: 28px;
+      border-left: 5px solid var(--leaf);
+      border-radius: 5px 22px 22px 5px;
+      background: color-mix(in srgb, var(--leaf) 8%, var(--surface));
+    }
+
+    .report-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .report-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .report-box ul {
+      margin: 16px 0 0;
+      padding-left: 1.3rem;
+      color: var(--muted);
+    }
+
+    .emergency {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border: 1px solid rgba(223, 138, 25, 0.32);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--mustard) 10%, var(--surface));
+    }
+
+    .emergency p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .emergency strong {
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 40px, 1080px);
+      min-height: 100px;
+      margin-inline: auto;
+      gap: 20px;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding-top: 58px;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .button {
+        justify-self: start;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .nav,
+      main,
+      .footer-inner {
+        width: min(100% - 28px, 1080px);
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .contact-card,
+      .report-box {
+        padding: 22px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 24px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --terracotta: #ed6a4b;
+        --terracotta-deep: #ff8a6c;
+        --indigo: #7793c2;
+        --leaf: #76b986;
+        --mustard: #f0ad3c;
+        --paper: #171310;
+        --surface: #211b17;
+        --cream: #2a211b;
+        --ink: #f9efe2;
+        --muted: #c0b5ac;
+        --line: rgba(249, 239, 226, 0.14);
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+        --focus: #75baff;
+      }
+
+      .button {
+        background: #c94b31;
+      }
+
+      .button:hover {
+        background: #df5a3d;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .button,
+      .skip-link {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      main {
+        width: 100%;
+        padding: 24px;
+      }
+
+      details > * {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to support</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Support navigation">
+      <a class="brand" href="#top" aria-label="Patna: City Guide support home">
+        <span class="brand-mark" aria-hidden="true">प</span>
+        <span>Patna: City Guide</span>
+      </a>
+      <span class="nav-label" aria-current="page">Support</span>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="hero" id="top">
+      <p class="eyebrow">Here to help</p>
+      <h1>Support for your Patna guide.</h1>
+      <p class="lede">Find quick answers about offline access, Apple Maps, location and saved places—or send us a note if something does not look right.</p>
+      <div class="madhubani-rule" aria-hidden="true"></div>
+    </div>
+
+    <aside class="contact-card" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">Need a hand?</h2>
+        <p>Email <a href="mailto:admin@technoforbes.com">admin@technoforbes.com</a>. For faster help, include the screen or place name, what happened, and your iOS and app versions.</p>
+      </div>
+      <a class="button" href="mailto:admin@technoforbes.com?subject=Patna%3A%20City%20Guide%20Support&amp;body=Hello%2C%0A%0AScreen%20or%20place%3A%0AWhat%20happened%3A%0AApp%20version%3A%0AiOS%20version%3A%0A%0AThank%20you.">Email support</a>
+    </aside>
+
+    <section aria-labelledby="quick-fix-heading">
+      <h2 id="quick-fix-heading">Try these first</h2>
+      <p class="section-intro">A few quick checks solve most temporary problems without affecting your saved places.</p>
+      <ol class="steps">
+        <li><strong>Check your connection</strong>Apple Maps imagery, directions, nearby searches and source websites require internet access.</li>
+        <li><strong>Close and reopen</strong>Quit Patna: City Guide, then open it again. If needed, restart your iPhone or iPad.</li>
+        <li><strong>Install updates</strong>Use the newest available app and iOS versions, then try the action again.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Common questions</h2>
+      <p class="section-intro">Patna: City Guide is offline-first, private by design, and does not require an account.</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>Does the city guide work offline?</summary>
+          <p>Yes. The core guide, search, itineraries, place details, essential contacts and your saved list work without an internet connection. The Atlas uses Apple Maps, so live map imagery, directions, nearby searches and external source pages may require a connection.</p>
+        </details>
+
+        <details>
+          <summary>Why is the Atlas map blank or incomplete?</summary>
+          <p>First check that your device is online and Apple Maps is working. Then close and reopen the app. The guide’s curated place information remains available offline even when live map imagery cannot load.</p>
+        </details>
+
+        <details>
+          <summary>Do I have to share my location?</summary>
+          <p>No. Location is optional and is requested only after you choose Near Me in Explore or tap the location control in Atlas. Every guide place and category remains browsable if you decline.</p>
+        </details>
+
+        <details>
+          <summary>How do I change location permission?</summary>
+          <ol>
+            <li>Open the iOS <strong>Settings</strong> app.</li>
+            <li>Choose <strong>Privacy &amp; Security</strong>, then <strong>Location Services</strong>.</li>
+            <li>Select <strong>Patna</strong> and choose the permission you prefer.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Where are favourites and visited places stored?</summary>
+          <p>They are stored privately on your device and are not synced to an account. Deleting the app removes this local information, and it cannot be recovered by support.</p>
+        </details>
+
+        <details>
+          <summary>Why did Directions open the Maps app?</summary>
+          <p>That is expected. Atlas helps you discover curated Patna places on an Apple map, while turn-by-turn directions and nearby searches open in Apple Maps.</p>
+        </details>
+
+        <details>
+          <summary>How do I find my app and iOS versions?</summary>
+          <p>For the app version, open <strong>Settings</strong>, choose <strong>General</strong>, then <strong>iPhone Storage</strong> or <strong>iPad Storage</strong>, and select Patna. Your iOS version appears under <strong>Settings → General → About</strong>.</p>
+        </details>
+
+        <details>
+          <summary>How can I suggest a place or correct information?</summary>
+          <p>Email <a href="mailto:admin@technoforbes.com?subject=Patna%20Guide%20Content%20Correction">admin@technoforbes.com</a> with the place name, the detail that should change, and a current official source when possible. Hours, fees, phone numbers and transport details can change, so same-day confirmation is always recommended.</p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="report-heading">
+      <h2 id="report-heading">Report a technical issue</h2>
+      <p class="section-intro">Please do not send passwords, precise location details, payment information or other sensitive personal information.</p>
+
+      <div class="report-box">
+        <h3>What to include</h3>
+        <p>A short, specific report helps us understand the issue:</p>
+        <ul>
+          <li>the screen, feature or place involved;</li>
+          <li>what you expected and what happened instead;</li>
+          <li>steps that make the issue happen again;</li>
+          <li>your device model, iOS version and app version;</li>
+          <li>a screenshot, if it does not contain private information.</li>
+        </ul>
+      </div>
+
+      <div class="emergency" role="note">
+        <p><strong>Emergency assistance:</strong> for immediate danger in India, call <a href="tel:112">112</a>. This support inbox is not monitored as an emergency service.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>Patna: City Guide</strong> · Made with care for Patna, Bihar.</p>
+      <p>Support page updated 30 July 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
